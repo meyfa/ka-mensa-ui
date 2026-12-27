@@ -9,7 +9,7 @@ COPY . ./
 RUN npm run build
 
 # production
-FROM nginx:stable-alpine
+FROM nginx:1.31.11-alpine
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY --from=build /app/docker-nginx-template.conf /
 ENV API_ENDPOINT=""
